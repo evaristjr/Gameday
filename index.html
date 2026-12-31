@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game Day account settings</title>
+<style>
+body{margin:0;background:#eef2f0;color:#14261f;font:16px system-ui,sans-serif}
+main{max-width:34rem;margin:auto;padding:1rem}
+h1{background:#1d6b45;color:#fff;padding:1.5rem 1rem}
+label{display:block;margin:.75rem 0 .25rem}
+input:not([type=checkbox]),select,button{box-sizing:border-box;width:100%;padding:.65rem;font:inherit}
+button{margin-top:1rem;border:0;background:#1d6b45;color:#fff}
+</style>
+</head>
+<body>
+<main>
+<h1>Your Game Day account</h1>
+<form id="f">
+<label for="name">Name</label><input id="name" required>
+<label for="email">Email</label><input id="email" type="email" required>
+<label for="team">Favorite team</label>
+<select id="team">
+<option>Buffalo Bills</option><option>Dallas Cowboys</option>
+<option>Green Bay Packers</option><option>Kansas City Chiefs</option>
+<option>Philadelphia Eagles</option><option>San Francisco 49ers</option>
+</select>
+<label><input type="checkbox" checked> Game is about to start</label>
+<label><input type="checkbox"> Score updates</label>
+<button>Save changes</button>
+<p id="msg" role="status"></p>
+</form>
+</main>
+<script>
+document.getElementById("f").onsubmit=e=>{
+e.preventDefault();
+document.getElementById("msg").textContent="Saved! Thanks, "+document.getElementById("name").value;
+};
+</script>
+</body>
+</html>
