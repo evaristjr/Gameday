@@ -3,38 +3,33 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Game Day account settings</title>
+<title>Ismail Tickets</title>
 <style>
-body{margin:0;background:#eef2f0;color:#14261f;font:16px system-ui,sans-serif}
-main{max-width:34rem;margin:auto;padding:1rem}
-h1{background:#1d6b45;color:#fff;padding:1.5rem 1rem}
-label{display:block;margin:.75rem 0 .25rem}
-input:not([type=checkbox]),select,button{box-sizing:border-box;width:100%;padding:.65rem;font:inherit}
-button{margin-top:1rem;border:0;background:#1d6b45;color:#fff}
+body{margin:0;background:#1b1035;color:#fff;font:16px system-ui,sans-serif}
+main{max-width:32rem;margin:auto;padding:1.5rem}
+input,button,a{box-sizing:border-box;width:100%;padding:.9rem;margin-top:.75rem;font:inherit;border:0;border-radius:8px}
+button{background:#ffc83d;color:#1b1035;font-weight:700}
+a{display:block;background:#34245f;color:#fff;text-decoration:none}
 </style>
 </head>
 <body>
 <main>
-<h1>Your Game Day account</h1>
+<h1>Tickets for shows and sports in the USA</h1>
 <form id="f">
-<label for="name">Name</label><input id="name" required>
-<label for="email">Email</label><input id="email" type="email" required>
-<label for="team">Favorite team</label>
-<select id="team">
-<option>Buffalo Bills</option><option>Dallas Cowboys</option>
-<option>Green Bay Packers</option><option>Kansas City Chiefs</option>
-<option>Philadelphia Eagles</option><option>San Francisco 49ers</option>
-</select>
-<label><input type="checkbox" checked> Game is about to start</label>
-<label><input type="checkbox"> Score updates</label>
-<button>Save changes</button>
-<p id="msg" role="status"></p>
+<input id="q" placeholder="Artist, team, show or city" aria-label="Search" required>
+<button>Search tickets</button>
 </form>
+<h2>Browse</h2>
+<div id="list"></div>
+<p>Tickets are sold by Ticketmaster. We are an independent finder and are not affiliated with them.</p>
 </main>
 <script>
+const url=w=>"https://www.ticketmaster.com/search?q="+encodeURIComponent(w);
+["Concerts","NFL","NBA","MLB","NHL","Soccer","Wrestling","Theatre","Comedy","Family shows","Festivals"].forEach(c=>{
+const a=document.createElement("a");a.textContent=c;a.href=url(c);document.getElementById("list").append(a);
+});
 document.getElementById("f").onsubmit=e=>{
-e.preventDefault();
-document.getElementById("msg").textContent="Saved! Thanks, "+document.getElementById("name").value;
+e.preventDefault();location.href=url(document.getElementById("q").value);
 };
 </script>
 </body>
