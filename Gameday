@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game Day account settings</title>
+<style>
+:root{--bg:#eef2f0;--card:#fff;--ink:#14261f;--line:#b9c7c0;--team:#1d6b45}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1d17;--card:#172a22;--ink:#e8f1ec;--line:#3b564a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:34rem;margin:auto;padding:1rem}
+header{background:var(--team);color:#fff;padding:1.5rem 1rem;border-bottom:6px double #fff}
+h1{margin:0;line-height:1.1}
+h2{margin:1.5rem 0 .5rem}
+label{display:block;font-weight:600;margin:.75rem 0 .25rem}
+input,select{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:4px}
+input:not([type=checkbox]),select{width:100%;padding:.65rem}
+.check{display:flex;gap:.6rem;align-items:center;font-weight:400}
+button{font:600 1rem system-ui,sans-serif;width:100%;padding:.8rem;margin-top:1.25rem;border:0;border-radius:4px;background:#1d6b45;color:#fff}
+</style>
+</head>
+<body>
+<main>
+<header><h1 id="hello">Your Game Day account</h1><p id="fan">Set up your profile and alerts.</p></header>
+<form id="f">
+<h2>Profile</h2>
+<label for="name">Name</label><input id="name" required autocomplete="name">
+<label for="email">Email</label><input id="email" type="email" required autocomplete="email">
+<h2>Your team</h2>
+<label for="team">Favorite team</label><select id="team"></select>
+<h2>Alerts</h2>
+<label class="check"><input type="checkbox" id="kickoff" checked> Game is about to start</label>
+<label class="check"><input type="checkbox" id="scores"> Score updates</label>
+<label class="check"><input type="checkbox" id="news"> Team news</label>
+<button>Save changes</button>
+<p id="msg" role="status"></p>
+</form>
+</main>
+<script>
+const teams={"Buffalo Bills":"#00338d","Chicago Bears":"#0b162a","Dallas Cowboys":"#003594","Green Bay Packers":"#203731","Kansas City Chiefs":"#b0071f","Miami Dolphins":"#006c73","New England Patriots":"#002244","Philadelphia Eagles":"#004c54","San Francisco 49ers":"#990000","Seattle Seahawks":"#002244"};
+const $=id=>document.getElementById(id);
+for(const t in teams)$("team").add(new Option(t));
+const fields=["name","email","team","kickoff","scores","news"];
+const key=e=>e.type==="checkbox"?"checked":"value";
+function show(){
+ document.documentElement.style.setProperty("--team",teams[$("team").value]);
+ const n=$("name").value.trim();
+ $("hello").textContent=n?"Welcome, "+n:"Your Game Day account";
+ $("fan").textContent="Following the "+$("team").value;
+}
+try{const s=JSON.parse(localStorage.getItem("gameday"));if(s){fields.forEach(i=>$(i)[key($(i))]=s[i]);show();}}catch(e){}
+$("team").onchange=show;
+$("f").onsubmit=e=>{
+ e.preventDefault();show();
+ try{localStorage.setItem("gameday",JSON.stringify(Object.fromEntries(fields.map(i=>[i,$(i)[key($(i))]]))));$("msg").textContent="Changes saved on this device.";}
+ catch(err){$("msg").textContent="Your browser blocked saving.";}
+};
+</script>
+</body>
+</html>
