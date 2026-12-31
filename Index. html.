@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game Day account settings</title>
+<style>
+:root{--bg:#eef2f0;--card:#fff;--ink:#14261f;--line:#b9c7c0;--team:#1d6b45}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1d17;--card:#172a22;--ink:#e8f1ec;--line:#3b564a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:34rem;margin:auto;padding:1rem}
+header{background:var(--team);color:#fff;padding:1.5rem 1rem;border-bottom:6px double #fff}
+h1{margin:0;line-height:1.1}
+h2{margin:1.5rem 0 .5rem}
+label{display:block;font-weight:600;margin:.75rem 0 .25rem}
+input,select{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:4px}
+input:not([type=checkbox]),select{width:100%;padding:.65rem}
+.check{display:flex;gap:.6rem;align-items:center;font-weight:400}
+button{font:600 1rem system-ui,sans-serif;width:100%;padding:.8rem;margin-top:1.25rem;border:0;border-radius:4px;background:#1d6b45;color:#fff}
+</style>
+</head>
+<body>
+<main>
+<header><h1 id="hello">Your Game Day account</h1><p id="fan">Set up you
